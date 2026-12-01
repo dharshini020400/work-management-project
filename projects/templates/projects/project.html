@@ -1,0 +1,22 @@
+ {% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+
+
+ <!-- PROJECTS SECTION -->
+    <h3>PROJECTS</h3>
+     <br>
+    <div id="project-list">
+      {% for p in projects %}
+        <div>
+            <h3>{{ p.id }}. {{ p.title }}</h3>
+            <p>{{ p.description }}</p>
+            <small>Deadline: {{ p.deadline }}</small><br>
+            <span>Status: {{ p.status }}</span>
+        </div>
+        {% empty %}
+       
+        <p id="empty-msg">Loading from API...</p>
+        {% endfor %}
+    </div>

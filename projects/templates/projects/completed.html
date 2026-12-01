@@ -1,0 +1,22 @@
+<h1> COMPLETED TASKS </h1>
+
+<!--
+<a href="{% url 'dashboard' %}">
+-->
+
+{% for task in completed_task %}
+<div style="
+background: #1e293b;
+padding:15px;
+margin:10px;
+border-radius:8px;
+color:white;">
+
+<h3>{{ task.title }}</h3>
+<p>Project :  {{task.project.title }}</p>
+
+<span> COMPLETED </span>
+</div>
+{% empty %}
+ <p> No completed taske yet! </p>
+{% endfor %} 

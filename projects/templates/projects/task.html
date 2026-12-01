@@ -1,0 +1,130 @@
+
+
+  <!-- ADMIN ADD TASK BOX -->
+   {% if user.is_superuser %}
+    <div id="admin-box">
+        <h3>🔒 Admin Only - Add New Task</h3>
+        <form method="POST" action="{% url 'add_task' %}">
+          {% csrf_token %}
+          <select name="project" id="projectSelect" required>
+              <option value="">Select Project</option>
+              {% for p in projects %}
+              <option value="{{ p.id }}">{{ p.title }}</option>
+              {% endfor %}
+          </select>
+          <input type="text" name="title" placeholder="Ex: Update the details" required>
+          <select name="assigned_to" id="memberSelect" required>
+            <option value="">member</option>
+            {% for m in team_members %}
+                <option value="{{ m.name }}" data-project="{{ m.project.id }}">{{ m.name }}</option>
+            {% endfor %}
+          </select>
+          <select name="status">
+              <option value="todo">To-Do</option>
+              <option value="doing">Doing</option>
+              <option value="done">Done</option>
+          </select>
+          <button type="submit">+ Add Task</button>
+        </form>
+
+       <br> <hr><br>
+
+        <form action="{% url 'delete_task' %}" method="POST">
+          {% csrf_token %}
+          <select name="task_to_delete" required>
+            <option value="">Select Task to Delete</option>
+            {% for task in all_tasks %}
+            <option value="{{ task.id }}">{{ task.title }} - {{ task.project.title }}</option>
+            {% endfor %}
+          </select>
+          <button type="submit" onclick="return confirm('Are you Sure ?')">Delete</button>
+        </form>
+    </div>
+    {% endif %}
+
+
+
+    <h2>TASKS BOARD</h2>
+  <nav>
+      <a href ="{% url 'completed_task' %}">Completed Tasks</a>
+   </nav>
+
+  <div class="board">
+  <!-- TO-DO -->
+  <div class="column">
+    <h4>To-Do</h4>
+    {% for t in tasks %}
+      {% if t.status == 'todo' %}
+        <div class="task-card">
+          <b>{{ t.title }}</b><br>
+          <small>Project: {{ t.project.title }}</small><br>
+          <p>Assigned To : {{ t.assigned_to }}</p>
+          <form method="POST" action="{% url 'move_task' t.id %}">
+            {% csrf_token %}
+            <button type="submit">Move to Doing ➡️</button>
+          </form>
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  <!-- DOING -->
+  <div class="column">
+    <h4>Doing</h4>
+    {% for t in tasks %}
+      {% if t.status == 'doing' %}
+        <div class="task-card">
+          <b>{{ t.title }}</b><br>
+          <small>Project: {{ t.project.title }}</small><br>
+          <p>Assigned To : {{ t.assigned_to }}</p>
+          <form method="POST" action="{% url 'move_task' t.id %}">
+            {% csrf_token %}
+            <button type="submit">Move to Done ➡️</button>
+          </form>
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  <!-- DONE -->
+  <div class="column">
+    <h4>Done</h4>
+    {% for t in tasks %}
+      {% if t.status == 'done' %}
+        <div class="task-card">
+          <b>{{ t.title }}</b><br>
+          <small>Project: {{ t.project.title }}</small><br>
+          <p>Assigned To : {{ t.assigned_to }}</p>
+          <form method="POST" action="{% url 'move_task' t.id %}">
+            {% csrf_token %}
+            <button type="submit">Move to To-Do ↩️</button>
+          </form>
+          <form method="POST" action="{% url 'mark_completed' t.id %}">
+            {% csrf_token %}
+            <button type="submit">COMPLETED</button>
+          </form>
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+</div>
+
+<script>
+  let ps = document.getElementById('projectSelect');
+  if(ps){
+    ps.addEventListener('change', function() {
+      let selectedProject = this.value;
+      let memberSelect = document.getElementById('memberSelect');
+      for (let opt of memberSelect.options){
+        if (opt.value === "") { opt.hidden = false; continue; }
+        if (opt.getAttribute('data-project') == selectedProject) {
+          opt.hidden = false;
+        } else {
+          opt.hidden = true;
+        }
+      }
+      memberSelect.value ="";
+    });
+  }
+</script>

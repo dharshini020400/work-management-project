@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<head>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <title>Projects - View Only</title>
+    
+</head>
+<body>
+<div class="topbar">
+  <h1>WORK MANAGEMENT PANEL</h1>
+  <div class="top-links">
+    <a href="/dashboard/">Dashboard</a>
+    <a href="/team/">Team</a>
+    <a href="/tasks/">Task</a>
+    <a href="{% url 'logout' %}" class="logout-btn">Logout</a>
+  </div>
+</div>
+<br>
+
+
+    <div class="main">
+        <h1> PROJECTS</h1>
+    </div>
+<br>
+
+{% if user.is_superuser %}
+  <h2 class="form-title">Create New Project</h2><br>
+
+  <form method="POST" class="project-form">
+    {% csrf_token %}
+    <input type="text" name="title" placeholder="Project Title - Eg: BFS" required>
+    <input type="text" name="description" placeholder="Description - Eg: Create a new website" required>
+    <select name="status">
+      <option value="pending">pending</option>
+      <option value="in_progress">in_progress</option>
+      <option value="completed">completed</option>
+    </select>
+    <input type="date" name="deadline" required>
+    <button type="submit">+ Create Project</button>
+  </form>
+  {% endif %}
+<br>
+<hr><br>
+
+<h2>Projects</h2>
+<div class="grid">
+        <!-- Oru Project Card - Ithu thaan repeat aagum -->
+        {% for p in projects %}
+       
+    <div class="project-card">
+      <h3>{{ p.title }}</h3>
+      <p>{{ p.description }}</p>
+      <p>{{ p.status }}</p>
+      <p>Deadline : {{ p.deadline }}</p>
+    </div>
+    {% endfor %} 
+                  
+    </div>
+
+</body>
+</html>
+
+
+
+

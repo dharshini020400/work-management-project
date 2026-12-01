@@ -1,0 +1,48 @@
+
+
+<h1>WORK MANAGEMENT PANEL <h1>
+    <h2>TEAM MEMBERS</h2>
+
+
+    <h3>TEAM MEMBERS</h3>
+<br>
+<div>
+  <!-- ADMIN MATTUM PAARKKUM BUTTON -->
+  {% if user.is_staff %}
+    <button onclick="document.getElementById('memberForm').style.display='block'">+ Add Member</button>
+
+    <form id="memberForm" method="POST" action="{% url 'add_member' %}" style="display:none;">
+      {% csrf_token %}
+      <input type="text" name="name" placeholder="Member Name" required><br>
+      <input type="text" name="role" placeholder="Role - Eg: Developer"><br>
+      <input type="email" name="email" placeholder="Email - Eg. admin@gmail.com" required><br>
+      <select name="project" required>
+          <option value="">select the project</option>
+          {% for p in projects %}
+            <option value="{{p.id}}">{{ p.title }}</option>
+          {% endfor %}
+      </select><br>
+      <button type="submit">Save Member ✅</button>
+      <button type="button" onclick="document.getElementById('memberForm').style.display='none'">Cancel</button>
+    </form>
+  {% endif %}
+<br>
+  {% for p in projects %}
+  <div>
+      <h3>{{ p.title }}</h3>
+      <details>
+        <summary>View Team</summary>
+        <div>
+        {% for m in p.team_members.all %}
+        <p>{{ m.name }} - {{ m.role }}</p>
+        {% empty %}
+        <hr>
+        <p>No Team Members</p>
+        {% endfor %}
+        <br><hr>
+      </div>
+    </details>
+  </div>
+  {% endfor %}
+</div>
+<br>

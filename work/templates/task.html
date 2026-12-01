@@ -1,0 +1,212 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<br>
+<div class="topbar">
+  <h1>WORK MANAGEMENT PANEL</h1>
+  <div class="top-links">
+      <a href="/dashboard/">Dashboard</a>
+    <a href="/projects/">Projects</a>
+    <a href="/team/">Team</a>
+    <a href="#completed-tasks">Completed Tasks</a>
+  </div>
+</div>
+<br>
+
+<div class="main">
+    <h1> TASKS</h1>
+</div>
+
+
+ 
+{% if user.is_superuser %}
+<h2> Admin Only - Add New Task</h2>
+<br>
+<form method="POST">
+  {% csrf_token %}
+  <select name="project" id="project-select" required>
+    <option value="">Select Project</option>
+    {% for p in projects %}
+    <option value="{{ p.id }}">{{ p.title }}</option>
+    {% endfor %}
+  </select>
+
+  <input type="text" name="title" placeholder="Ex: Update the details" required>
+
+  <select name="member" id="member-select">
+    <option value="">member</option>
+    {% for m in members %}
+    <option value="{{ m.id }}" data-project="{{m.project_id}}">{{ m.name }}</option>
+    {% endfor %}
+  </select>
+
+  
+  <button name="add_task" type="submit">+ Add Task</button>
+</form>
+
+<br><hr><br>
+
+<form method="POST">
+  {% csrf_token %}
+  <select name="task_to_delete" required>
+    <option value="">Select Task to Delete</option>
+    {% for t in tasks %}
+    <option value="{{ t.id }}">{{ t.title }} - {{ t.project }}</option>
+    {% endfor %}
+  </select>
+  <button name="delete_task" type="submit">Delete</button>
+</form>
+{% endif %}
+<br>
+<hr>
+<br>
+<!--<h2>TASKS BOARD</h2>
+
+<div class="container">
+  {% for task in tasks %}
+  <div class="card">
+    <span class="badge">{{ task.status }}</span>
+    <h2>{{ task.title }}</h2>
+    <p>📁 Project: {{ task.project }}</p>
+    <p>👤 Assigned To: {{ task.assigned_to }}</p>
+  </div>
+  {% endfor %}
+</div>
+-->
+
+
+
+
+    <h2 class="board-title">TASK BOARD</h2>
+
+    <!-- KANBAN BOARD -->
+    <div class="kanban-board">
+
+        <!-- TO DO -->
+        <div class="kanban-column todo-column">
+            <h3> TO DO</h3>
+            {% for task in tasks %}
+                {% if task.status == 'To-Do' %}
+                    <div class="task-card">
+                        <b>{{ task.title }}</b><br>
+                        Project: {{ task.project }} <br>
+                         Assigned To: {{ task.assigned_to }}
+                        
+                        {% if task.status == 'To-Do' %}
+                            <form method="POST" action="{% url 'move_task' task.id %}">
+                            {% csrf_token %}
+                             <input type="hidden" name="status" value="In Progress">
+                                <button type="submit"> Move to In Progress</button>
+                        </form>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+
+        <!-- IN PROGRESS -->
+        <div class="kanban-column progress-column">
+            <h3> IN PROGRESS</h3>
+            {% for task in tasks %}
+                {% if task.status == 'In Progress' %}
+                    <div class="task-card">
+                        <b>{{ task.title }}</b><br>
+                         Project: {{ task.project.name }}<br>
+                         Assigned To: {{ task.assigned_to }}
+                        {% if task.status == 'In Progress' %}
+                        <form method="POST" action="{% url 'move_task' task.id %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="status" value="Completed">
+                            <button type="submit">Move to Completed</button>
+                        </form>
+
+                        
+                        {% endif %}
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+
+        <!-- COMPLETED -->
+        <div class="kanban-column completed-column">
+            <h3> COMPLETED</h3>
+            {% for task in tasks %}
+                {% if task.status == 'Completed' %}
+                    <div class="task-card">
+                        <b>{{ task.title }}</b><br>
+                        Project: {{ task.project.name }}<br>
+                        Assigned To: {{ task.assigned_to }}
+                         {% if task.status == 'Completed' %}
+                            <form method="POST" action="{% url 'move_task' task.id %}">
+                                {% csrf_token %}
+                                <input type="hidden" name="status" value="To-Do">
+                                <button type="submit"> Back to To-Do</button>
+                            </form>
+
+                          <form method="POST" action="{% url 'move_task' task.id %}">
+                                {% csrf_token %}
+                                <input type="hidden" name="status" value="Completed Tasks">
+                            <button type="submit">Completed</button>
+                        </form>
+                    <!--    
+                                <a href="{% url 'tasks' %}?status=Completed">
+                                    <button type="submit">Completed</button> </a>
+                                -->
+                    {% endif %}
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+
+    </div>
+
+</div>
+<br><hr><br>
+<!--<section id="Completed tasks" class="section">-->
+<div id="completed-tasks">
+    <h1><b>Completed Tasks</h1><br><br></b>
+    {% for task in tasks  %}
+        {% if task.status == 'Completed Tasks' %}
+    <div>
+        <h3><b><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-patch-check-fill" viewBox="0 0 16 16">
+  <path d="M10.067.87a2.89 2.89 0 0 0-4.134 0l-.622.638-.89-.011a2.89 2.89 0 0 0-2.924 2.924l.01.89-.636.622a2.89 2.89 0 0 0 0 4.134l.637.622-.011.89a2.89 2.89 0 0 0 2.924 2.924l.89-.01.622.636a2.89 2.89 0 0 0 4.134 0l.622-.637.89.011a2.89 2.89 0 0 0 2.924-2.924l-.01-.89.636-.622a2.89 2.89 0 0 0 0-4.134l-.637-.622.011-.89a2.89 2.89 0 0 0-2.924-2.924l-.89.01zm.287 5.984-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7 8.793l2.646-2.647a.5.5 0 0 1 .708.708"/>
+</svg>
+            {{ task.title }}</b></h3>
+        <p> 
+            Project: {{ task.project }}<br>
+            Assigned To : {{ task.assigned_to }}</p>
+        </div>
+       <br> <hr><br>
+         {% endif %}
+        {% endfor %}
+
+    </div>
+
+
+
+<script>
+document.getElementById('project-select').addEventListener('change', function() {
+    let selectedProject = this.value;
+    let memberSelect = document.getElementById('member-select');
+    let options = memberSelect.querySelectorAll('option');
+
+    options.forEach(function(option) {
+        if (option.value === "") {
+            option.style.display = "block";
+            return;
+        }
+        if (option.getAttribute('data-project') === selectedProject) {
+            option.style.display = "block";
+        } else {
+            option.style.display = "none";
+        }
+    });
+
+    memberSelect.value = "";
+});
+</script>
+
+
+
+</body>
+</html>

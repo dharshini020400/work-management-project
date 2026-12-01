@@ -1,0 +1,14 @@
+topbar h1 { 
+     display: flex; 
+     justify-content: left; 
+     align-items: left;
+ 
+    margin-left: 0;
+    font-size: 25px; 
+    letter-spacing: 1px;
+    color: whitesmoke;
+ }
+.top-links a {  margin-left:20px; color: white; text-decoration: none;  font-weight: 600; }
+.top-links a:hover { margin: 20px; text-decoration: underline; }
+.logout-btn {  background: white !important; color: #1a3a5c !important; padding: 7px 16px !important; border-radius: 20px !important; }
+.top-links span { color: whitesmoke; font-size: 20px; font-weight: bold; margin: 0;  }

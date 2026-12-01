@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="dashboard-body">
+
+<!-- MELA BLUE BAR - ITHULA TITLE + LINKS MATTUM -->
+<div class="topbar">
+  <h1>WORK MANAGEMENT PANEL</h1>
+  <div class="top-links">
+    
+       <a href="{% url 'logout' %}" class="logout-btn">Logout</a>
+  </div>
+</div>
+
+<!-- KEELA WHITE PART - WELCOME + CARDS -->
+<div class="main">
+  <h1>Welcome {{ user.username }}! </h1>
+  <p>Login Success! </p>
+
+  <div class="dashboard-grid">
+
+      <div class="card">
+      <h3>Projects</h3>
+      <p>{{ project_count }} Projects</p>
+      <a href="/projects/">View Projects</a>
+      </div>
+
+
+    <div class="card">
+      <h3>
+         Team</h3>
+      <p>{{ member_count }} Members</p>
+      <a href="/team/">View Team</a>
+    </div>
+    
+    <div class="card">
+      <h3>Tasks</h3>
+      <p>{{task_count}} Tasks</p>
+      <a href="/tasks/">View Tasks</a>
+    </div>
+  </div>
+
+
+</body>
+</html>

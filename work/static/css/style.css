@@ -1,0 +1,523 @@
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+
+body {    
+   
+    font-size: 20px;
+    padding: 30px; 
+    background-image: url("/static/image/wm.jpg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+    font-family: Ariel;
+}
+
+.main {
+    background: transparent;
+
+}
+.main h1 {
+font-size: 32px;
+    color: black;
+}
+
+/* ELLA ELUTHUM DARK! */
+.main h2 {
+    font-size: 32px;
+  color: #0d1b2a !important; /* Welcome riya! - Dark Black */
+}
+
+.main p {
+  color: #1a237e !important; /* Login Success!, 3 Projects, 4 Members - Dark Blue */
+  font-weight: bold !important;
+font-size: 28px;
+}
+
+/* CHINNA BOX-KULLA IRUKURA ELUTHU */
+.main > div > div p {
+  color: #1a237e !important; /* 3 Projects - Dark Blue */
+  font-weight: bold !important;
+}
+
+.main > div > div h3 {
+  color: #0d1b2a !important; /* Projects, Team, Tasks - Dark Black */
+}
+
+.main > div > div a {
+  color: #0d47a1 !important; /* View Projects - Dark Blue Link */
+  font-weight: bold !important;
+}
+
+/* LOGIN PAGE */
+/* HEIGHT KURAI - Compact Box */
+.login-box {
+  background: rgba(255, 255, 255, 0.8);
+  width: 560px !important;
+  padding: 20px 28px !important;
+  border-radius: 12px;
+  text-align: center;
+  margin: 0;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+ 
+}
+
+.login-box h2 {
+  font-size: 20px !important;
+  margin: 0 0 5px 0 !important; /* Gap 5px Mattum */
+  line-height: 1.2 !important;
+  color: #1a237e;
+}
+
+.login-box h3 {
+  font-size: 22px !important;
+  margin: 5px 0 12px 0 !important; /* Gap 12px Mattum */
+  color: #1a237e;
+}
+
+.login-box form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px !important; /* 10px Gap Mattum */
+  margin: 0 !important;
+}
+
+.login-box input {
+  height: 40px !important;
+  padding: 0 12px !important;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  margin: 0 !important;
+  box-sizing: border-box;
+}
+
+.login-box button {
+  height: 40px !important;
+  background: #2196f3;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 2px 0 0 0 !important;
+}
+/* DASHBOARD - ITHU THAAN MUKKIYAM */
+.dashboard-body { 
+    display: block; 
+    min-height: 100vh; 
+}
+
+.topbar {
+     background: #1a3a5c; 
+     color: white; 
+     padding: 18px 30px; 
+     display: flex; 
+     justify-content: space-between; 
+     align-items: center;
+     height:100px;
+     width: 100%; 
+}
+
+.topbar h1 {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin-left: 0;
+  font-size: 25px;
+  letter-spacing: 1px;
+  color: whitesmoke;
+}
+.top-links { display: flex; align-items: center; gap: 20px; }
+.top-links a { margin: 0; color: white; text-decoration: none; }
+.top-links a:hover { margin: 0; text-decoration: underline; }
+.logout-btn { background: white !important; color: #1a3a5c !important; padding: 6px 15px; border-radius: 20px; }
+.main { text-align: left; padding: 20px; max-width: 1000px; margin: 0; }
+.main h1 {  font-size: 35px; color: black; margin-bottom: 5px; }
+.main p { color: #e1e5e9; }
+
+.cards { display: flex; gap: 20px; margin-top: 25px; }
+.card h3 { margin-bottom: 10px; color: #1a3a5c; }
+.card p { font-size: 20px; font-weight: bold; color: #333; margin: 10px 0; }
+.card a { color: #4a90e2; text-decoration: none; font-weight: bold; }
+
+input, select, button {
+    padding: 14px 18px;
+    font-size: 20px;
+    border-radius: 8px; 
+
+}
+h1 { font-size: 45px;}
+h2 { font-size: 32 px;}
+a { font-size: 22px;}
+
+
+.kanban-board {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.kanban-column {
+    outline: 3px solid rgba(255, 255, 255, 0.6);
+    flex: 1;
+    background: rgba(255, 255, 255, 0.55);
+    padding: 15px;
+    border-radius: 12px;
+    min-height: 300px;
+    width: 100px;
+}
+
+.task-card {
+    background: rgba(255, 255, 255, 0.55);
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.task-card button {
+    width: 100%;
+    margin-top: 8px;
+    padding: 6px;
+    border: none;
+    border-radius: 8px;
+    background: #2b3cff;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+.task-card button:hover {
+    background: #1a26b8;
+}
+
+
+
+h1 {
+    color: #1e293b;
+    font-size: 32px;
+    margin: 0;
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.back {
+    background: #4f46e5;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.subtitle {
+    color: #64748b;
+    margin-top: 8px;
+}
+
+.grid {
+    display: grid;
+    
+    
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 12px;
+    padding: 10px;
+    
+   
+}
+.grid h2, p {
+    font-size: 32px;
+}
+
+.card {
+    background: white;
+    padding: 12px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    aspect-ratio: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    
+}
+
+.card h2 {
+    font-size: 18px;
+    margin: 0 0 5px 0;
+    color: #1e293b;
+}
+
+.card p{
+    font-size: 13px;
+    margin: 3px 0;
+}
+
+.badge {
+    font-size: 12px;
+    background: #dcfce7;
+    color: #166534;
+    padding: 5px 10px;
+    border-radius: 20px;
+    float: right;
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
+.card p {
+    color: #64748b;
+    line-height: 1.5;
+}
+
+.card small {
+    color: #94a3b8;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 12px;
+    color: #4f46e5;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.btn:hover {
+    text-decoration: underline;
+}
+
+/* Mobile la - 1 Card mattum varanum na */
+@media (max-width: 700px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+    body {
+        padding: 15px;
+    }
+}
+.deadline {
+     font-size: 13px;
+    background: #fef3c7;
+    color: #92400e;
+    padding: 6px 12px;
+    border-radius: 20px;
+margin: 5px;
+    font-weight: bold;
+    text-transform: capitalize;
+    display: inline-block;
+
+}
+
+.dashboard-grid {
+    
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr ;
+    gap: 25px;
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 10px;
+   
+}
+.dashboard-card {
+    background: white;
+    min-height: 220px;
+    padding: 35px 20px;
+    text-align: center;
+    border-radius: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    aspect-ratio: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.dashboard-card h2 {
+    font-size: 28px;
+    margin: 0 0 5px 0;
+    color: #1e293b;
+}
+
+.dashboard-card p{
+    font-size: 18px;
+    margin: 3px 0;
+}
+
+
+.project-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+.project-btn {
+  padding: 10px 22px;
+  border: none;
+  border-radius: 20px;
+  background: #e0e0e0;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.project-btn.active {
+  background: #1a237e;
+  color: white;
+}
+.team-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 15px;
+  padding: 10px;
+}
+.team-card {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  text-align: center;
+}
+
+/* WHITE BOX - BACKGROUND ODA MERGE AAGUM! */
+details, .card, .box {
+  background: rgba(255, 255, 255, 0.55) !important; /* Full White Illa, Konjam Transparent! Background Konjam Theriyum! */
+  backdrop-filter: blur(8px); /* Pinnaadi Image-a Konjam Blur Pannum - Semma Look! */
+  border: 4px solid white !important; /* THICK WHITE BORDER! */
+  border-radius: 18px !important;
+  box-shadow: 0 0 0 2px #1a237e, 0 10px 25px rgba(0,0,0,0.3) !important; /* Velila Dark Blue Line + Shadow */
+}
+
+/* MAIN kulla, WRAPPER kulla Irukura CHINNA BOX-kku Mattum! */
+.main > div > div {
+  background: rgba(255,255,255,0.55) !important;
+  backdrop-filter: blur(10px) !important;
+  border: 3px solid white !important;
+  border-radius: 18px !important;
+}
+
+/* Velila Periya Wrapper-ku Background Vendaam! */
+.main > div {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+/* ELLA ELUTHUM PERUSA - FORCE! */
+.main * {
+  font-size: 22px !important;
+}
+/* PROJECTS PAGE - CORRECT CODE! */
+.grid .card h2 {
+  font-size: 28px !important;
+  color: #0d1b2a !important;
+}
+
+.grid .card p {
+  font-size: 20px !important;
+  line-height: 1.7 !important;
+  color: #1a237e !important;
+  font-weight: bold !important;
+}
+
+.main h1 {
+  font-size: 40px !important;
+  color: #0d1b2a !important;
+}
+
+.grid .card {
+  padding: 30px !important;
+  background: rgba(255,255,255,0.55) !important;
+  border: 3px solid white !important;
+  border-radius: 18px !important;
+}
+
+
+
+
+
+
+/* CONTAINER */
+.projects-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* KUTTY BOX - Chinna, Neat-a */
+.project-card {
+  background: rgba(255, 255, 255, 0.55);
+  
+  width: 230px !important; /* 280 -> 230 Kutty Aayiduchu */
+  min-height: 170px !important; /* 220 -> 170 */
+  padding: 15px !important;
+  border-radius: 14px !important;
+  text-align: center;
+  box-sizing: border-box;
+  border: 3px solid #cbd5e1 !important;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.12) !important;
+  flex-shrink: 0;
+  outline: 1px solid rgba(255, 255, 255, 0.6)
+}
+.project-card h3 {
+  color: #1a237e;
+  text-transform: uppercase;
+  font-size: 17px !important; /* Perusa Illa */
+  margin: 0 0 8px 0;
+}
+.project-card p {
+  color: #1a237e;
+  font-size: 14px !important; /* Chinna Font */
+  margin: 5px 0;
+  line-height: 1.4;
+}
+
+/* until
+FORM - ONE BY ONE, SAME SIZE */
+form {
+    display: flex;
+    flex-direction: column; /* One By One Varum */
+    gap: 10px;
+    width: 400px; /* Ellaam Same Width */
+    max-width: 100%;
+}
+
+form input, form select, form button {
+    width: 100% !important; /* Ellaam Same Size */
+    height: 48px !important; /* Ellaam Same Height */
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+}
+
+form button {
+    background: #eef2ff;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.projects-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 400px;
+}
+
+.project-card {
+    width: 100% !important;
+    min-height: 120px;
+    box-sizing: border-box;
+}
+
+
